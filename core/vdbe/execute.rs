@@ -10531,6 +10531,7 @@ pub(super) fn op_function(
                                         if let ast::TableConstraint::Check {
                                             ref mut expr,
                                             ref mut source,
+                                            ..
                                         } = c.constraint
                                         {
                                             rewrite_check_expr_table_refs(
@@ -10968,6 +10969,7 @@ pub(super) fn op_function(
                                             ast::TableConstraint::Check {
                                                 ref mut expr,
                                                 ref mut source,
+                                                ..
                                             } => {
                                                 rename_identifiers(
                                                     connection.ident_rules(),
@@ -17357,6 +17359,7 @@ pub(super) fn op_alter_column(
                                     expr,
                                     source.as_deref(),
                                     Some(&new_name),
+                                    None,
                                 ));
                         }
                     }

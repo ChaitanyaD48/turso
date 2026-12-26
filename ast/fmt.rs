@@ -1989,7 +1989,11 @@ impl WriteSql for TableConstraint {
                 }
                 Ok(())
             }
-            Self::Check { expr, source } => {
+            Self::Check {
+                expr,
+                source,
+                conflict_clause,
+            } => {
                 s.keyword("CHECK")?;
                 s.punct("(")?;
                 match source {
@@ -2006,7 +2010,13 @@ impl WriteSql for TableConstraint {
                     }
                     _ => expr.write_sql(s, context)?,
                 }
-                s.punct(")")
+                s.punct(")")?;
+                if let Some(conflict_clause) = conflict_clause {
+                    s.keyword("ON")?;
+                    s.keyword("CONFLICT")?;
+                    conflict_clause.write_sql(s, context)?;
+                }
+                Ok(())
             }
             Self::ForeignKey {
                 columns,
