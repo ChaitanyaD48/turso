@@ -1319,7 +1319,7 @@ impl BTreeCursor {
     // allocation. A call builds the cursor (1544 bytes) on the stack, and the
     // cursor is then copied into the allocation.
     #[inline(always)]
-    fn new_with_index_info(
+    pub(crate) fn new_with_index_info(
         pager: Arc<Pager>,
         root_page: i64,
         _num_columns: usize,
